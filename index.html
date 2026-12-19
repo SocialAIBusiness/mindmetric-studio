@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindMetric Studio — Cognitive & Logic Assessment (EN/IT)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>🧠 MindMetric <span>Studio</span></h1>
+        <p id="subtitle">Bilingual Cognitive & Fluid Intelligence Assessment • Gaussian Bell Curve (SD 15)</p>
+      </div>
+      <div class="lang-switch">
+        <button id="btn-en" class="lang-btn active" onclick="setLang('en')">🇬🇧 EN</button>
+        <button id="btn-it" class="lang-btn" onclick="setLang('it')">🇮🇹 IT</button>
+      </div>
+    </header>
+
+    <section id="view-home" class="card">
+      <div class="hero-badge" id="hero-badge">100% FREE • NO EMAIL REQUIRED • INSTANT RESULTS</div>
+      <h2 id="hero-title">Measure Your Fluid Logic & Pattern Recognition</h2>
+      <p id="hero-desc" class="muted">Calibrated on a standard normal distribution (Mean = 100, SD = 15). Choose between a rapid 6-minute check or a comprehensive 3-domain cognitive assessment.</p>
+
+      <div class="mode-grid">
+        <div class="mode-card">
+          <span class="tag tag-quick" id="tag-quick">QUICK CHECK</span>
+          <h3 id="mode1-title">Quick Logic Sprint</h3>
+          <p class="mode-meta" id="mode1-meta">12 Questions • 6 Minutes</p>
+          <p class="mode-desc" id="mode1-desc">Ideal for social sharing & quick focus checks. Covers visual matrices, number sequences, and spatial deduction.</p>
+          <button class="btn" onclick="startTest('quick')" id="btn-start-quick">⚡ Start Quick Test</button>
+        </div>
+
+        <div class="mode-card featured">
+          <span class="tag tag-deep" id="tag-deep">RECOMMENDED</span>
+          <h3 id="mode2-title">Deep Cognitive Assessment</h3>
+          <p class="mode-meta" id="mode2-meta">30 Questions • 20 Minutes</p>
+          <p class="mode-desc" id="mode2-desc">Full 3-domain breakdown: Abstract Visual Matrices, Numerical Sequences, and Deductive Logic with detailed sub-scores.</p>
+          <button class="btn btn-success" onclick="startTest('deep')" id="btn-start-deep">🎯 Start Deep Assessment</button>
+        </div>
+      </div>
+
+      <p class="disclaimer" id="disclaimer-text">
+        Disclaimer: MindMetric Studio provides a standardized logic and pattern-recognition assessment for educational and self-evaluation purposes. It is not a clinical psychological diagnosis.
+      </p>
+    </section>
+
+    <section id="view-quiz" class="card" style="display:none;">
+      <div class="quiz-top">
+        <div>
+          <span class="badge" id="quiz-domain-badge">VISUAL LOGIC</span>
+          <span class="progress-text" id="quiz-progress">Question 1 / 12</span>
+        </div>
+        <div class="timer-box" id="quiz-timer">⏱ 06:00</div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <h3 class="question-prompt" id="question-prompt">Which figure completes the pattern?</h3>
+      <div id="visual-stage" class="visual-stage"></div>
+      <div id="options-grid" class="options-grid"></div>
+    </section>
+
+    <section id="view-results" class="card" style="display:none;">
+      <div class="results-header">
+        <span class="hero-badge" id="res-badge">ASSESSMENT COMPLETE</span>
+        <h2 id="res-title">Your Estimated Cognitive Score</h2>
+      </div>
+
+      <div class="score-hero">
+        <div class="score-circle">
+          <div class="score-number" id="res-iq">118</div>
+          <div class="score-label">SD 15 Scale</div>
+        </div>
+        <div class="score-summary">
+          <h3 id="res-tier">Above Average / High Logic</h3>
+          <p id="res-percentile">Top 11.5% of the general population</p>
+          <p id="res-accuracy" class="muted">Accuracy: 10/12 • Time Bonus Applied</p>
+        </div>
+      </div>
+
+      <div class="bell-box">
+        <h4 id="bell-title">Gaussian Bell Curve Distribution (Mean 100, SD 15)</h4>
+        <div id="bell-curve-container"></div>
+      </div>
+
+      <div id="subscores-box" class="subscores-box" style="display:none;">
+        <h4 id="subscores-title">Cognitive Domain Breakdown</h4>
+        <div class="domain-row"><span id="lbl-vis">Abstract & Visual Logic</span><div class="bar-bg"><div id="bar-vis" class="bar-fg"></div></div><strong id="val-vis">85%</strong></div>
+        <div class="domain-row"><span id="lbl-num">Numerical & Sequential</span><div class="bar-bg"><div id="bar-num" class="bar-fg"></div></div><strong id="val-num">80%</strong></div>
+        <div class="domain-row"><span id="lbl-ded">Deductive & Verbal Logic</span><div class="bar-bg"><div id="bar-ded" class="bar-fg"></div></div><strong id="val-ded">90%</strong></div>
+      </div>
+
+      <div class="share-actions">
+        <button class="btn" onclick="downloadScoreCard()" id="btn-download-card">📸 Download Result Card (.PNG)</button>
+        <button class="btn btn-secondary" onclick="copyShareText()" id="btn-copy-share">🔗 Copy Challenge Link</button>
+        <button class="btn btn-secondary" onclick="resetHome()" id="btn-retake">↻ Take Another Test</button>
+      </div>
+      <div id="share-msg" class="status-msg"></div>
+
+      <div class="promo-box">
+        <div class="promo-head">
+          <span class="badge">SOCIALAI STUDIO TOOLS</span>
+          <h4 id="promo-title">Enjoyed this free tool? Explore our workflow software:</h4>
+        </div>
+        <div class="promo-grid" id="promo-links"></div>
+      </div>
+    </section>
+  </div>
+  <canvas id="card-canvas" width="1080" height="1080" style="display:none;"></canvas>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
