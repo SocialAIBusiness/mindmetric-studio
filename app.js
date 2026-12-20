@@ -175,6 +175,7 @@ function finishTest() {
       document.getElementById(`bar-${d}`).style.width = `${pct}%`; document.getElementById(`val-${d}`).textContent = `${pct}%`;
     });
   } else document.getElementById("subscores-box").style.display = "none";
+  renderErrorReview();
   const base = ["https:", "//niemmola.", "gumroad.", "com/l/"].join("");
   const tools = [
     { name: "⚡ MarkupSnap Studio", en: "Zero-bloat HTML image wrapper & local batch .ZIP optimizer.", it: "Generatore HTML pulito per immagini e ottimizzatore batch .ZIP.", url: base + "markupsnap" },
@@ -212,4 +213,78 @@ function resetHome() {
   document.getElementById("view-quiz").style.display = "none";
   document.getElementById("view-results").style.display = "none";
   document.getElementById("view-home").style.display = "block";
+}
+
+
+function renderErrorReview() {
+  const anchor = document.getElementById("subscores-box") || document.getElementById("bell-curve-container");
+  if (!anchor) return;
+  let box = document.getElementById("error-review-box");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "error-review-box";
+    box.style.cssText = "margin-top:18px;background:rgba(15,23,42,0.85);border:1px solid #334155;border-radius:14px;padding:16px;text-align:left;";
+    anchor.parentNode.insertBefore(box, anchor.nextSibling);
+  }
+
+  const mistakes = [];
+  activeQuestions.forEach((q, idx) => {
+    const picked = userAnswers[idx];
+    if (picked !== q.ans) {
+      mistakes.push({ q, idx, picked });
+    }
+  });
+
+  if (mistakes.length === 0) {
+    box.innerHTML = `<div style="color:#10b981;font-weight:800;font-size:0.95rem;text-align:center;">${
+      currentLang === "en"
+        ? "🏆 Perfect Score! 0 mistakes across all questions."
+        : "🏆 Punteggio Perfetto! 0 errori su tutte le domande."
+    }</div>`;
+    return;
+  }
+
+  const title = currentLang === "en"
+    ? `📋 Review Mistakes (${mistakes.length} of ${activeQuestions.length})`
+    : `📋 Revisione Errori (${mistakes.length} su ${activeQuestions.length})`;
+  const btnLbl = currentLang === "en" ? "Show / Hide Details" : "Mostra / Nascondi Dettagli";
+
+  let itemsHtml = "";
+  mistakes.forEach(({ q, idx, picked }) => {
+    const qText = currentLang === "en" ? q.en : q.it;
+    const isVis = Array.isArray(q.optsSVG);
+    const optsList = isVis ? q.optsSVG : (q.opts ? q.opts : (currentLang === "en" ? q.optsEn : q.optsIt));
+    const userVal = (picked === undefined || picked === null || picked < 0)
+      ? (currentLang === "en" ? "No answer (time out)" : "Nessuna risposta")
+      : optsList[picked];
+    const rightVal = optsList[q.ans];
+
+    itemsHtml += `
+      <div style="border-top:1px solid #1e293b;padding:12px 0;">
+        <div style="font-size:0.82rem;color:#94a3b8;font-weight:700;margin-bottom:4px;">Q${idx + 1}</div>
+        <div style="font-size:0.92rem;color:#f8fafc;font-weight:600;margin-bottom:6px;">${qText}</div>
+        ${q.seq ? `<div style="font-family:monospace;font-size:0.85rem;color:#38bdf8;margin-bottom:8px;">${q.seq}</div>` : ""}
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:0.85rem;">
+          <div style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.45);color:#fca5a5;padding:6px 10px;border-radius:8px;display:flex;align-items:center;gap:6px;">
+            <span>❌ ${currentLang === "en" ? "Your answer:" : "Tua risposta:"}</span>
+            <strong>${userVal}</strong>
+          </div>
+          <div style="background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.45);color:#6ee7b7;padding:6px 10px;border-radius:8px;display:flex;align-items:center;gap:6px;">
+            <span>✅ ${currentLang === "en" ? "Correct:" : "Corretta:"}</span>
+            <strong>${rightVal}</strong>
+          </div>
+        </div>
+      </div>`;
+  });
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span style="font-weight:800;font-size:0.95rem;color:#f8fafc;">${title}</span>
+      <button type="button" onclick="const l=document.getElementById('mistakes-list');l.style.display=l.style.display==='none'?'block':'none';"
+        style="background:#1e293b;border:1px solid #475569;color:#38bdf8;padding:6px 12px;border-radius:8px;font-size:0.8rem;font-weight:700;cursor:pointer;">
+        ${btnLbl}
+      </button>
+    </div>
+    <div id="mistakes-list" style="display:block;margin-top:8px;">${itemsHtml}</div>
+  `;
 }
