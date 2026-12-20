@@ -65,4 +65,36 @@ const QUESTION_BANK = [
     optsEn: ["Box A", "Box B", "Box C", "None of them"], optsIt: ["Scatola A", "Scatola B", "Scatola C", "Nessuna delle tre"], ans: 1 },
   { id: 15, domain: "ded", diff: 3, en: "A patch of lily pads doubles in size every day. If it takes 48 days to cover the entire lake, how many days to cover half?", it: "Una macchia di ninfee raddoppia ogni giorno. Se impiega 48 giorni a coprire tutto il lago, quanti giorni per coprirne meta?", seq: "Day N = 2 x Day (N-1)  |  Day 48 = 100%",
     optsEn: ["24 days", "47 days", "36 days", "46 days"], optsIt: ["24 giorni", "47 giorni", "36 giorni", "46 giorni"], ans: 1 }
+,
+  // --- 5 NUOVE MATRICI VISIVE (id 16-20) ---
+  { id: 16, domain: "vis", diff: 1, en: "Each row alternates filled and empty shapes:", it: "Ogni riga alterna forme piene e vuote:",
+    svg: makeMatrixSVG([["circle",0,true],["circle",0,false],["circle",0,true],["square",0,false],["square",0,true],["square",0,false],["triangle",0,true],["triangle",0,false]]),
+    optsSVG: [makeOptSVG(["triangle",0,true]),makeOptSVG(["triangle",0,false]),makeOptSVG(["circle",0,true]),makeOptSVG(["square",0,true])], ans: 0 },
+  { id: 17, domain: "vis", diff: 2, en: "Counter-clockwise 90-degree rotation per step:", it: "Rotazione antioraria di 90 gradi ad ogni passo:",
+    svg: makeMatrixSVG([["arrow",0,false],["arrow",270,false],["arrow",180,false],["arrow",90,true],["arrow",0,true],["arrow",270,true],["arrow",180,false],["arrow",90,false]]),
+    optsSVG: [makeOptSVG(["arrow",0,false]),makeOptSVG(["arrow",180,false]),makeOptSVG(["arrow",270,false]),makeOptSVG(["arrow",0,true])], ans: 0 },
+  { id: 18, domain: "vis", diff: 2, en: "Size shrinks along each row while shape stays constant:", it: "La dimensione diminuisce lungo ogni riga:",
+    svg: makeMatrixSVG([["circle",0,true,26],["circle",0,true,20],["circle",0,true,13],["cross",0,true,26],["cross",0,true,20],["cross",0,true,13],["square",0,true,26],["square",0,true,20]]),
+    optsSVG: [makeOptSVG(["square",0,true,26]),makeOptSVG(["square",0,true,13]),makeOptSVG(["circle",0,true,13]),makeOptSVG(["square",0,false,13])], ans: 1 },
+  { id: 19, domain: "vis", diff: 3, en: "Latin square of shapes with alternating fill:", it: "Quadrato latino di forme con riempimento alternato:",
+    svg: makeMatrixSVG([["triangle",0,true],["cross",0,false],["circle",0,true],["circle",0,false],["triangle",0,true],["cross",0,false],["cross",0,true],["circle",0,false]]),
+    optsSVG: [makeOptSVG(["triangle",0,false]),makeOptSVG(["triangle",0,true]),makeOptSVG(["cross",0,true]),makeOptSVG(["circle",0,true])], ans: 1 },
+  { id: 20, domain: "vis", diff: 3, en: "Diagonal symmetry with 45-degree tilt progression:", it: "Simmetria diagonale con progressione di inclinazione:",
+    svg: makeMatrixSVG([["cross",0,true],["cross",45,false],["cross",0,true],["cross",45,false],["square",0,true],["cross",45,false],["cross",0,true],["cross",45,false]]),
+    optsSVG: [makeOptSVG(["cross",45,true]),makeOptSVG(["cross",0,true]),makeOptSVG(["square",45,true]),makeOptSVG(["circle",0,true])], ans: 1 },
+
+  // --- 5 NUOVE SEQUENZE NUMERICHE (id 21-25) ---
+  { id: 21, domain: "num", diff: 1, en: "What number completes the Fibonacci-style sum?", it: "Quale numero completa la sequenza a somma?", seq: "3  -  5  -  8  -  13  -  21  -  ?", opts: ["32", "34", "35", "30"], ans: 1 },
+  { id: 22, domain: "num", diff: 2, en: "Find the next term in the square-minus-one series:", it: "Trova il prossimo numero (quadrati meno uno):", seq: "0  -  3  -  8  -  15  -  24  -  ?", opts: ["33", "35", "36", "31"], ans: 1 },
+  { id: 23, domain: "num", diff: 2, en: "Identify the missing number in the double-and-add pattern:", it: "Individua il numero mancante (raddoppia e aggiungi):", seq: "2  -  5  -  11  -  23  -  47  -  ?", opts: ["94", "95", "93", "96"], ans: 1 },
+  { id: 24, domain: "num", diff: 3, en: "Solve the alternating multiply/subtract sequence:", it: "Risolvi la sequenza alternata moltiplica/sottrai:", seq: "4  -  12  -  10  -  30  -  28  -  ?", opts: ["84", "26", "56", "82"], ans: 0 },
+  { id: 25, domain: "num", diff: 3, en: "Complete the cube progression:", it: "Completa la progressione dei cubi:", seq: "1  -  8  -  27  -  64  -  125  -  ?", opts: ["196", "216", "225", "256"], ans: 1 },
+
+  // --- 5 NUOVI PROBLEMI DI LOGICA DEDUTTIVA (id 26-30) ---
+  { id: 26, domain: "ded", diff: 1, en: "A snail climbs 3m up a 10m wall each day and slips back 2m each night. On which day does it reach the top?", it: "Una lumaca sale 3m di giorno su un muro di 10m e scivola di 2m la notte. In quale giorno arriva in cima?", seq: "+3m day / -2m night  |  Target = 10m", optsEn: ["Day 8", "Day 10", "Day 7", "Day 9"], optsIt: ["8° giorno", "10° giorno", "7° giorno", "9° giorno"], ans: 0 },
+  { id: 27, domain: "ded", diff: 2, en: "You overtake the runner in 2nd place just before the finish line. What position are you in now?", it: "Superi il corridore che si trova al 2° posto poco prima del traguardo. In che posizione sei ora?", seq: "1st  <-  2nd (overtaken)  <-  You", optsEn: ["1st place", "2nd place", "3rd place", "Tie for 1st"], optsIt: ["1° posto", "2° posto", "3° posto", "Pari merito 1°"], ans: 1 },
+  { id: 28, domain: "ded", diff: 2, en: "If NO X are Y, and ALL Z are X, which statement must be true?", it: "Se NESSUN X è Y, e TUTTI gli Z sono X, quale affermazione è certamente vera?", seq: "Z ⊂ X  |  X ∩ Y = ∅", optsEn: ["Some Z are Y", "No Z are Y", "All Y are Z", "Some Y are Z"], optsIt: ["Alcuni Z sono Y", "Nessun Z è Y", "Tutti gli Y sono Z", "Alcuni Y sono Z"], ans: 1 },
+  { id: 29, domain: "ded", diff: 3, en: "Three switches outside a closed room control three bulbs inside. You may enter once. How many bulbs can you identify with certainty?", it: "Tre interruttori fuori da una stanza chiusa controllano tre lampadine dentro. Puoi entrare una sola volta. Quante lampadine identifichi con certezza?", seq: "Heat + Light state check", optsEn: ["Only 1", "Only 2", "All 3", "None"], optsIt: ["Solo 1", "Solo 2", "Tutte e 3", "Nessuna"], ans: 2 },
+  { id: 30, domain: "ded", diff: 3, en: "A clock shows 3:15. What is the exact angle in degrees between the hour hand and the minute hand?", it: "Un orologio segna le 3:15. Qual è l'angolo esatto in gradi tra la lancetta delle ore e quella dei minuti?", seq: "Hour hand moves 0.5°/min", optsEn: ["0°", "7.5°", "15°", "5°"], optsIt: ["0°", "7,5°", "15°", "5°"], ans: 1 }
+
 ];

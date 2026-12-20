@@ -60,22 +60,33 @@ function setLang(lang) {
   if (document.getElementById("view-quiz").style.display !== "none") renderQuestion();
 }
 
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
 function buildQuestionSet(mode) {
+  const vis = shuffleArr(QUESTION_BANK.filter(q => q.domain === "vis"));
+  const num = shuffleArr(QUESTION_BANK.filter(q => q.domain === "num"));
+  const ded = shuffleArr(QUESTION_BANK.filter(q => q.domain === "ded"));
+
   if (mode === "quick") {
-    return [0,1,2,3,5,6,7,8,10,11,12,13].map(i => QUESTION_BANK[i]);
+    return [
+      ...vis.slice(0, 4),
+      ...num.slice(0, 4),
+      ...ded.slice(0, 4)
+    ].sort((a, b) => a.diff - b.diff);
   }
-  const deep = [];
-  for (let round = 0; round < 2; round++) {
-    QUESTION_BANK.forEach((q, idx) => {
-      if (round === 0) deep.push(q);
-      else if (q.domain === "num") {
-        const off = (idx + 1) * 4;
-        const b = [2+off, 6+off, 12+off, 20+off, 30+off, 42+off];
-        deep.push({ ...q, id: 100+idx, seq: `${b[0]} - ${b[1]} - ${b[2]} - ${b[3]} - ${b[4]} - ?`, opts: [`${b[5]-2}`, `${b[5]}`, `${b[5]+4}`, `${b[5]+6}`], ans: 1 });
-      } else deep.push({ ...q, id: 100+idx });
-    });
-  }
-  return deep.slice(0, 30);
+
+  // Deep mode (20 min): all 30 distinct questions (10 vis + 10 num + 10 ded), zero duplicates
+  const d1 = shuffleArr(QUESTION_BANK.filter(q => q.diff === 1));
+  const d2 = shuffleArr(QUESTION_BANK.filter(q => q.diff === 2));
+  const d3 = shuffleArr(QUESTION_BANK.filter(q => q.diff === 3));
+  return [...d1, ...d2, ...d3].slice(0, 30);
 }
 function startTest(mode) {
   currentMode = mode; activeQuestions = buildQuestionSet(mode); currentIndex = 0; userAnswers = [];
